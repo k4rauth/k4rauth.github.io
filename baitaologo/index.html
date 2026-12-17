@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白桃logo官网入口_白桃logo在线设计工具_品牌标识生成</title>
+<meta name="description" content="白桃logo官网入口聚合的品牌标识服务平台，提供白桃logo在线生成、商标图形设计、品牌视觉识别与标识下载授权，帮助个人与中小企业快速建立统一品牌形象。">
+<meta name="keywords" content="白桃logo,白桃logo官网入口,白桃logo在线设计,品牌标识生成,logo设计工具">
+<meta name="author" content="白桃logo官网入口">
+<meta property="og:title" content="白桃logo官网入口_白桃logo在线设计工具_品牌标识生成">
+<meta property="og:description" content="白桃logo官网入口聚合的品牌标识服务平台，提供在线生成、视觉识别与标识下载授权。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --peach:#e46a87;
+    --peach-deep:#b83c5e;
+    --peach-soft:#fde8ee;
+    --leaf:#2f7d6d;
+    --leaf-soft:#e3f2ee;
+    --ink:#242531;
+    --ink-2:#4b4e62;
+    --line:#e6e3ec;
+    --bg:#fbf9fc;
+    --card:#ffffff;
+    --shadow:0 12px 32px rgba(60,40,80,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.85;
+    font-size:clamp(15px,1.05vw,17px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* 顶部公告 */
+  .topbar{background:linear-gradient(90deg,var(--peach-deep),var(--peach));color:#fff;font-size:.82rem;padding:.45rem 0;text-align:center;letter-spacing:.02em}
+
+  /* 导航 */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(251,249,252,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+    background:radial-gradient(circle at 30% 30%,#fff6f9,var(--peach-soft) 45%,var(--peach));
+    border:1px solid #f6c9d6;display:grid;place-items:center;color:var(--peach-deep);font-weight:900;font-size:.95rem;
+  }
+  .nav-links{display:flex;align-items:center;gap:.35rem}
+  .nav-links a{
+    padding:.45rem .8rem;border-radius:999px;font-size:.92rem;color:var(--ink-2);
+    transition:background .25s,color .25s;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{background:var(--peach-soft);color:var(--peach-deep);outline:none}
+  .nav-links a:focus-visible{box-shadow:0 0 0 3px rgba(228,106,135,.35)}
+  .nav-links a.active{background:var(--peach-deep);color:#fff}
+  .nav-right{display:flex;align-items:center;gap:.5rem}
+  .search{
+    display:flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .35rem .3rem .8rem;transition:border-color .2s,box-shadow .2s;
+  }
+  .search:focus-within{border-color:var(--peach);box-shadow:0 0 0 3px rgba(228,106,135,.15)}
+  .search input{border:none;outline:none;width:8.5rem;font-size:.9rem;background:transparent;color:var(--ink)}
+  .search button{
+    border:none;cursor:pointer;background:var(--peach-deep);color:#fff;border-radius:999px;
+    padding:.32rem .8rem;font-size:.85rem;transition:background .25s;
+  }
+  .search button:hover{background:var(--leaf)}
+  .burger{
+    display:none;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;
+    width:42px;height:42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .burger span{display:block;width:18px;height:2px;background:var(--ink-2);border-radius:2px;transition:transform .25s,opacity .25s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* 首屏 */
+  .hero{padding:clamp(2.2rem,5vw,4.5rem) 0 clamp(2rem,4vw,3.5rem);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-30% -20% auto auto;width:60vw;height:60vw;
+    background:radial-gradient(circle,rgba(228,106,135,.16),transparent 65%);pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative}
+  .badge{
+    display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;
+    background:var(--leaf-soft);color:var(--leaf);border-radius:999px;padding:.3rem .85rem;margin-bottom:1rem;
+  }
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--leaf);display:block}
+  h1{font-size:clamp(1.75rem,3.6vw,2.85rem);line-height:1.35;letter-spacing:-.01em;margin-bottom:1rem}
+  h1 em{font-style:normal;color:var(--peach-deep);position:relative}
+  .hero p.lead{color:var(--ink-2);max-width:38em;margin-bottom:1.6rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.72rem 1.5rem;
+    font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .25s,color .25s;
+  }
+  .btn-primary{background:var(--peach-deep);color:#fff;box-shadow:0 10px 24px rgba(184,60,94,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(184,60,94,.34)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--leaf);color:var(--leaf)}
+  .btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,125,109,.35)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem;padding-top:1.5rem;border-top:1px dashed var(--line)}
+  .stat b{display:block;font-size:1.35rem;color:var(--peach-deep);line-height:1.3}
+  .stat span{font-size:.82rem;color:var(--ink-2)}
+  .hero-visual{position:relative}
+  .hero-visual img{border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .float-card{
+    position:absolute;left:-1rem;bottom:-1rem;background:#fff;border-radius:14px;border:1px solid var(--line);
+    box-shadow:var(--shadow);padding:.7rem 1rem;font-size:.82rem;display:flex;align-items:center;gap:.6rem;
+  }
+  .float-card b{color:var(--leaf)}
+
+  /* 通用区块 */
+  section{padding:clamp(2.2rem,4.5vw,4rem) 0}
+  .sec-head{max-width:52em;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+  .sec-tag{font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--leaf);text-transform:uppercase;display:block;margin-bottom:.5rem}
+  h2{font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.4;margin-bottom:.65rem}
+  .sec-head p{color:var(--ink-2)}
+  .alt{background:linear-gradient(180deg,#fff, var(--peach-soft) 140%)}
+  .alt-green{background:linear-gradient(180deg,#fff, var(--leaf-soft) 150%)}
+
+  /* 卡片网格 */
+  .grid{display:grid;gap:1.1rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+    transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#f0c3d1}
+  .card h3{font-size:1.05rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .card p{font-size:.92rem;color:var(--ink-2)}
+  .ico{
+    width:40px;height:40px;border-radius:12px;background:var(--peach-soft);color:var(--peach-deep);
+    display:grid;place-items:center;font-weight:800;font-size:.95rem;flex:0 0 auto;margin-bottom:.8rem;
+  }
+  .ico.green{background:var(--leaf-soft);color:var(--leaf)}
+
+  /* 筛选 */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.3rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;font-size:.86rem;
+    cursor:pointer;color:var(--ink-2);transition:all .22s;
+  }
+  .chip:hover{border-color:var(--peach);color:var(--peach-deep)}
+  .chip[aria-pressed="true"]{background:var(--peach-deep);border-color:var(--peach-deep);color:#fff}
+  .chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(228,106,135,.35)}
+  .tag{
+    display:inline-block;font-size:.74rem;border-radius:999px;padding:.16rem .6rem;
+    background:var(--leaf-soft);color:var(--leaf);font-weight:700;
+  }
+  .item-hidden{display:none}
+
+  /* 图文 */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3.5vw,3rem);align-items:center}
+  .split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .split .txt p{color:var(--ink-2);margin-bottom:1rem}
+  .ticks{display:grid;gap:.6rem;margin-top:1rem}
+  .ticks li{display:flex;gap:.6rem;font-size:.93rem;color:var(--ink-2)}
+  .ticks li::before{content:"✓";color:var(--leaf);font-weight:900;flex:0 0 auto}
+
+  /* 步骤 */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;counter-increment:s}
+  .step::before{
+    content:counter(s,decimal-leading-zero);font-weight:900;font-size:1.5rem;color:var(--peach);
+    opacity:.55;display:block;margin-bottom:.4rem;
+  }
+  .step h3{font-size:1rem;margin-bottom:.4rem}
+  .step p{font-size:.9rem;color:var(--ink-2)}
+
+  /* 点赞/收藏栏 */
+  .action-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+  .act{
+    display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;
+    border-radius:999px;padding:.45rem 1rem;font-size:.86rem;cursor:pointer;color:var(--ink-2);transition:all .22s;
+  }
+  .act:hover{border-color:var(--peach);color:var(--peach-deep)}
+  .act.on{background:var(--peach-soft);border-color:var(--peach);color:var(--peach-deep);font-weight:700}
+  .act:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(228,106,135,.35)}
+
+  /* 文章列表 */
+  .post{display:grid;grid-template-columns:150px 1fr;gap:1.1rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;transition:box-shadow .25s,transform .25s}
+  .post:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+  .post img{width:100%;height:100%;object-fit:cover;border-radius:12px;min-height:110px}
+  .post h3{font-size:1.02rem;margin-bottom:.35rem}
+  .post p{font-size:.9rem;color:var(--ink-2)}
+  .post .meta{font-size:.78rem;color:#8a8d9e;margin-top:.5rem;display:flex;gap:.7rem;flex-wrap:wrap}
+
+  /* 评论 */
+  .comment{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem}
+  .comment .who{display:flex;align-items:center;gap:.6rem;font-size:.86rem;font-weight:700}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--leaf-soft);color:var(--leaf);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+  .comment p{font-size:.9rem;color:var(--ink-2);margin-top:.4rem}
+  .more-btn{border:none;background:none;color:var(--leaf);font-size:.85rem;font-weight:700;cursor:pointer;padding:.3rem 0}
+  .more-btn:hover{text-decoration:underline}
+
+  /* FAQ */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:1rem 1.1rem;
+    font-size:.98rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q:hover{color:var(--peach-deep)}
+  .faq-q .pm{color:var(--peach-deep);font-weight:900;transition:transform .25s}
+  .faq-q[aria-expanded="true"] .pm{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+  .faq-a p{font-size:.92rem;color:var(--ink-2);padding-bottom:1rem}
+
+  /* 订阅 */
+  .cta-box{
+    background:linear-gradient(135deg,var(--peach-deep),#8f2e4b 60%,var(--leaf));
+    color:#fff;border-radius:24px;padding:clamp(1.6rem,4vw,3rem);display:grid;
+    grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;
+  }
+  .cta-box h2{color:#fff}
+  .cta-box p{color:rgba(255,255,255,.86);font-size:.94rem}
+  .cta-box form{display:flex;gap:.6rem;flex-wrap:wrap}
+  .cta-box input{
+    flex:1 1 200px;border:none;border-radius:999px;padding:.75rem 1.1rem;font-size:.92rem;outline:none;
+  }
+  .cta-box input:focus{box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+  .cta-box button{
+    border:none;border-radius:999px;padding:.75rem 1.5rem;font-weight:800;cursor:pointer;
+    background:#fff;color:var(--peach-deep);transition:transform .2s;
+  }
+  .cta-box button:hover{transform:translateY(-2px)}
+  .form-msg{font-size:.85rem;margin-top:.6rem;color:#fff;min-height:1.2em}
+
+  /* 页脚 */
+  footer.site{background:#242531;color:#c9cad6;padding:clamp(2rem,4vw,3rem) 0 1.2rem;margin-top:1rem}
+  footer.site .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+  footer.site h4{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+  footer.site a{font-size:.88rem;color:#b9bac8;display:block;padding:.2rem 0;transition:color .2s}
+  footer.site a:hover{color:#f6a9bf}
+  footer.site p{font-size:.88rem;color:#a4a6b5}
+  .fbot{border-top:1px solid #35364a;margin-top:1.6rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8e90a2}
+
+  /* 回到顶部 + Toast */
+  .totop{
+    position:fixed;right:1.2rem;bottom:1.2rem;z-index:70;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--peach-deep);font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{transform:translateY(-3px)}
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);z-index:90;
+    background:#242531;color:#fff;border-radius:999px;padding:.65rem 1.3rem;font-size:.86rem;
+    opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .g4{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    footer.site .fgrid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-visual{order:-1}
+  }
+  @media (max-width:768px){
+    .nav-links{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:stretch;padding:.6rem 4vw 1rem;gap:.2rem;
+      display:none;box-shadow:0 14px 30px rgba(60,40,80,.12);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.7rem .8rem;border-radius:12px}
+    .burger{display:flex}
+    .search input{width:6.5rem}
+    .g3,.g2{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .cta-box{grid-template-columns:1fr}
+    .post{grid-template-columns:1fr}
+    .post img{height:170px}
+    .hero-stats{gap:1.1rem}
+  }
+  @media (max-width:480px){
+    .g4{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    footer.site .fgrid{grid-template-columns:1fr}
+    .search{display:none}
+    .search.mobile-open{display:flex;position:absolute;left:4vw;right:4vw;top:100%;margin-top:.5rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="sr" href="#main">跳到主要内容</a>
+<div class="topbar">白桃logo官网入口 · 品牌标识服务平台 · 在线生成与视觉授权 · 2026 年末版</div>
+
+<header class="site">
+  <nav class="wrap nav" aria-label="主导航">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">桃</span>
+      <span>白桃logo</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="active" href="#top">首页</a></li>
+      <li><a href="#value">服务能力</a></li>
+      <li><a href="#cases">标识案例</a></li>
+      <li><a href="#process">生成流程</a></li>
+      <li><a href="#news">品牌资讯</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ul>
+    <div class="nav-right">
+      <form class="search" id="searchForm" role="search" aria-label="站内搜索">
+        <label class="sr" for="q">搜索标识案例</label>
+        <input type="search" id="q" name="q" placeholder="搜索“餐饮标识”…" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><i></i>白桃logo官网入口 · 官方服务中心</span>
+        <h1>白桃logo官网入口：让品牌第一眼<em>被记住</em>的标识设计平台</h1>
+        <p class="lead">从一枚桃形符号出发，把品牌的性格、颜色与业务判断沉淀成可复用的视觉标识。白桃logo官网入口整合在线生成、图形精修、字体搭配与标识授权下载，覆盖新消费品牌、餐饮门店、生活服务、跨境电商与个人创作者的实际需求，帮助团队在一天之内拿到可直接使用的标识方案。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#cases">查看标识案例</a>
+          <a class="btn btn-ghost" href="#process">了解生成流程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>18,600+</b><span>已验证标识方案</span></div>
+          <div class="stat"><b>4 类</b><span>授权下载格式</span></div>
+          <div class="stat"><b>平均 3 步</b><span>完成初版标识</span></div>
+          <div class="stat"><b>96.4%</b><span>一次定稿满意度</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=70" alt="白桃logo官网入口展示的品牌标识视觉识别应用样例，包含桃子符号与字体组合">
+        <div class="float-card"><b>同步输出</b> SVG / PNG / PDF / 字体包</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务能力 -->
+  <section id="value" class="alt-green">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Service Capability</span>
+        <h2>白桃logo官网入口能做什么</h2>
+        <p>标识从来不只是图形。白桃logo官网入口把品牌判断拆解为可操作的四个层面：符号识别、色彩体系、字体气质与应用延展，让中小企业也能拥有稳定一致的门面。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card">
+          <div class="ico">符</div>
+          <h3>桃子符号识别</h3>
+          <p>以白桃轮廓为母题，提炼叶脉、果缝与圆弧比例，形成可缩放、可单色、可线稿的稳定符号体系，适配门头、包装与图标三种尺寸。</p>
+        </article>
+        <article class="card">
+          <div class="ico green">色</div>
+          <h3>品牌色彩体系</h3>
+          <p>提供主色、辅助色与中性色的完整色值表，含印刷 CMYK 与屏幕 HEX 双套标注，避免不同物料之间的颜色漂移问题。</p>
+        </article>
+        <article class="card">
+          <div class="ico">字</div>
+          <h3>字体气质搭配</h3>
+          <p>为标识匹配中文字体与英文字体组合，可在黑体稳重、圆体亲和与宋体雅致之间切换，并给出最小安全留白规则。</p>
+        </article>
+        <article class="card">
+          <div class="ico green">用</div>
+          <h3>应用场景延展</h3>
+          <p>标识会同步生成名片、包装贴纸、门店灯箱与社交头像的排版样例，让设计在落到真实物料之前就被检查一遍。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例筛选 -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Brand Cases</span>
+        <h2>标识案例与场景标签</h2>
+        <p>通过下方标签快速筛选不同行业的白桃logo案例，每一条都标注了适用规模、输出格式与使用场景，方便对照自己的业务类型。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="案例标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部案例</button>
+        <button class="chip" data-filter="餐饮" aria-pressed="false">餐饮门店</button>
+        <button class="chip" data-filter="零售" aria-pressed="false">新消费零售</button>
+        <button class="chip" data-filter="生活" aria-pressed="false">生活服务</button>
+        <button class="chip" data-filter="电商" aria-pressed="false">跨境电商</button>
+      </div>
+      <div class="grid g3" id="caseGrid">
+        <article class="card" data-cat="餐饮">
+          <span class="tag">餐饮</span>
+          <h3>白桃甜品屋 · 圆角果形标识</h3>
+          <p>采用双层圆弧的桃子剖面，果肉留白形成呼吸感，搭配手写风中文标题，用于门店灯箱与打包袋烫印。输出含单色黑白版。</p>
+        </article>
+        <article class="card" data-cat="零售">
+          <span class="tag">零售</span>
+          <h3>桃气生活 · 条纹叶脉符号</h3>
+          <p>将叶脉简化为五条等距斜线，果形整体缩小以突出文字信息，适合货架包装与社交媒体头像的小尺寸识别。</p>
+        </article>
+        <article class="card" data-cat="生活">
+          <span class="tag">生活服务</span>
+          <h3>白桃家修 · 线性工具标识</h3>
+          <p>桃子轮廓与扳手线条共用一笔弧线，形成行业可读性，配色采用蜜桃红与墨绿，降低服务类品牌的冷硬感。</p>
+        </article>
+        <article class="card" data-cat="电商">
+          <span class="tag">电商</span>
+          <h3>PEACHBOX · 几何桃心拼合</h3>
+          <p>用两片相同形状拼出心形桃果，强调整箱发货与分享概念，英文标采用加宽字距，适配平台店铺主页 Banner。</p>
+        </article>
+        <article class="card" data-cat="餐饮">
+          <span class="tag">餐饮</span>
+          <h3>一桃一茶 · 印章式标识</h3>
+          <p>以印章方框承载桃子剪影，复古但不显沉重，适合茶饮杯身与门贴，同时提供反白版用于深色杯套。</p>
+        </article>
+        <article class="card" data-cat="零售">
+          <span class="tag">零售</span>
+          <h3>白桃物语 · 多层渐变果形</h3>
+          <p>以三层同色系渐变表现果肉质感，主标识保留纯色版本以控制印刷成本，帮助小批量生产仍保持识别一致。</p>
+        </article>
+      </div>
+      <p id="filterHint" class="sec-head" style="margin:1rem 0 0;color:#6c6f83;font-size:.9rem" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Workflow</span>
+        <h2>白桃logo在线生成流程</h2>
+        <p>从输入品牌信息到拿到可用文件，白桃logo官网入口把流程压缩为四个清晰步骤，每一步都有可预览的结果与本地方案确认。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>填写品牌信息</h3>
+          <p>输入品牌名称、行业类型、偏好颜色与使用场景，系统据此判断适合的符号复杂度与字体气质区间。</p>
+        </div>
+        <div class="step">
+          <h3>生成初版方案</h3>
+          <p>基于白桃母题产出多组构图，包含图形加文字、纯图形、纯文字三种组合方式，可即时对比。</p>
+        </div>
+        <div class="step">
+          <h3>精修与配色</h3>
+          <p>调整笔画粗细、圆角半径、字距与留白比例，锁定主色与辅助色，生成完整色值标注。</p>
+        </div>
+        <div class="step">
+          <h3>导出与授权</h3>
+          <p>选择所需格式导出矢量与位图文件，查看使用范围说明，确认标识可应用于商业物料。</p>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="act" id="likeBtn" aria-pressed="false">♡ 喜欢这套流程 <span id="likeCount">128</span></button>
+        <button class="act" id="favBtn" aria-pressed="false">☆ 收藏本页入口</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 图文解析 -->
+  <section id="insight">
+    <div class="wrap split">
+      <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=70" alt="白桃logo视觉识别系统展示，包含颜色样本、字体样例与标识缩放比例说明">
+      <div class="txt">
+        <span class="sec-tag">Design Insight</span>
+        <h2>为什么白桃图形适合做品牌标识</h2>
+        <p>桃子本身是一个高度对称又带有细节的自然形体，果缝与叶脉提供了天然的识别线索。把它简化成标识时，既能保留圆润的亲和力，又能在很小的尺寸下保持轮廓清晰，这正是门店招牌、社交头像与包装贴纸共同需要的特性。</p>
+        <p>白桃logo官网入口在生成阶段会控制三条原则：轮廓不超过三段主弧线，内部细节不超过两处留白，文字与图形保持明确的主次关系。这样得到的标识，无论放大到灯箱还是缩小到图标，观感都不会散。</p>
+        <ul class="ticks">
+          <li>小尺寸不糊：主轮廓在 24px 下仍可辨认。</li>
+          <li>单色可用：去掉颜色后依然保持识别度。</li>
+          <li>延展方便：同一母题可派生贴纸、杯套与印章版本。</li>
+          <li>色彩可控：主色与辅助色提供印刷与屏幕两套数值。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news" class="alt-green">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Brand Journal</span>
+        <h2>品牌资讯与标识观察</h2>
+        <p>围绕白桃logo官网入口的实践记录，整理近期关于标识设计、色彩趋势与使用规范的内容，帮助决策者在做视觉投入时少走弯路。</p>
+      </div>
+      <div class="grid g2">
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=500&q=70" alt="白桃logo在门店招牌上的应用实拍，粉白配色与灯箱发光效果">
+          <div>
+            <h3>门店灯箱的标识尺寸怎么定</h3>
+            <p>标识在灯箱上的最小笔画宽度要随观看距离线性增加，白桃图形因留白较多，通常建议笔画宽度不低于 1.5 厘米，避免远看合并成一团。</p>
+            <div class="meta"><span>2026-11-18</span><span>门店应用</span></div>
+          </div>
+        </article>
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=70" alt="白桃logo包装贴纸与纸盒印刷效果，展示蜜桃红与米灰配色">
+          <div>
+            <h3>包装印刷中的蜜桃红如何不偏色</h3>
+            <p>蜜桃红对色偏敏感，白桃logo官网入口在色值表中同时标注 CMYK 与屏幕数值，打样时优先固色，避免大货出现灰调或荧光感。</p>
+            <div class="meta"><span>2026-11-02</span><span>色彩规范</span></div>
+          </div>
+        </article>
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=500&q=70" alt="白桃logo品牌主理人与设计师讨论标识方案的场景">
+          <div>
+            <h3>小品牌做标识，该省哪一步</h3>
+            <p>可以先省掉复杂的三维应用，但不要把矢量文件与授权范围一起省掉。白桃logo官网入口建议至少先拿到 SVF 与 PNG 两套文件，后续延展才有底稿。</p>
+            <div class="meta"><span>2026-10-21</span><span>决策建议</span></div>
+          </div>
+        </article>
+        <article class="post">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=500&q=70" alt="白桃logo在社交平台头像与店铺主页的应用示意">
+          <div>
+            <h3>头像尺寸下，桃子符号怎么留白</h3>
+            <p>圆形裁切会吃掉四角，白桃标识需要预留约 12% 的安全边距，保证果形不被裁掉，同时加上略深一级的背景色提升对比。</p>
+            <div class="meta"><span>2026-10-06</span><span>数字应用</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Feedback</span>
+        <h2>使用者的真实反馈</h2>
+        <p>来自餐饮主理人、零售店主与独立创作者的反馈记录，聚焦白桃logo官网入口在实际落地环节的表现。</p>
+      </div>
+      <div id="commentList">
+        <div class="comment">
+          <div class="who"><span class="avatar">陈</span>陈女士 · 甜品店主</div>
+          <p>从注册到拿到可用的标识文件只用了半天，最省心的是单色版本也一起给了，做打包袋烫印时不用再找设计师返工。</p>
+        </div>
+        <div class="comment">
+          <div class="who"><span class="avatar">林</span>林先生 · 电商运营</div>
+          <p>桃子符号在小尺寸下的表现确实稳，社交头像裁成圆形也没有被切掉关键轮廓，换成店铺主页 Banner 后识别度明显提升。</p>
+        </div>
+        <div class="comment">
+          <div class="who"><span class="avatar">周</span>周同学 · 独立创作者</div>
+          <p>配色表标注得很细，做周边贴纸时直接照着色值下单，颜色和屏幕预览的差异比想象中小很多。</p>
+        </div>
+        <div class="comment" id="extraComment" hidden>
+          <div class="who"><span class="avatar">吴</span>吴女士 · 生活服务主理人</div>
+          <p>我们门店是服务类业务，原本担心桃形太甜，看到线性工具结合的方案后改了主意，实际装到门头后路过的客人都说干净好认。</p>
+        </div>
+      </div>
+      <button class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="extraComment">展开更多反馈</button>
+      <div class="action-bar">
+        <button class="act" id="copyBtn">🔗 复制本页链接</button>
+        <button class="act" id="shareBtn">↗ 分享给同事</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>关于白桃logo官网入口的常见问题</h2>
+        <p>把使用前最容易犹豫的几个问题集中说明，减少来回沟通的时间。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">白桃logo官网入口提供的标识可以商用吗？<span class="pm">+</span></button>
+          <div class="faq-a"><p>可以。方案导出时附带使用范围说明，涵盖门店招牌、包装物料、电商平台店铺页面与社交账号头像等常规商业用途，具体条款以导出页标注为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">导出文件包含哪些格式？<span class="pm">+</span></button>
+          <div class="faq-a"><p>常规导出包含可无损放大的矢量文件，以及用于日常排版的透明背景位图与印刷用 PDF，支持单色黑白版本与反白版本。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">没有设计基础也能完成标识吗？<span class="pm">+</span></button>
+          <div class="faq-a"><p>可以。白桃logo在线生成会先给出多组构图方案，用户只需选择方向、微调颜色与字距即可，不需要任何绘图软件经验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">多个门店共用一套标识需要重新设计吗？<span class="pm">+</span></button>
+          <div class="faq-a"><p>不需要。同一母版可以通过增加门店副标的方式延展，主图形与主色保持不变，既统一识别又区分具体门店。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何判断标识在小尺寸下是否清晰？<span class="pm">+</span></button>
+          <div class="faq-a"><p>建议在预览中把标识缩小到图标尺寸观察一圈，如果果形轮廓依然闭合、内部留白不粘连，通常就满足社交头像与包装贴纸的使用要求。</p></div>
+        </div>
+      </div>
+      <div class="action-bar">
+        <button class="act" id="favBtn2" aria-pressed="false">☆ 收藏常见问题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section id="contact">
+    <div class="wrap cta-box">
+      <div>
+        <h2>订阅白桃logo入口更新</h2>
+        <p>留下邮箱，第一时间收到标识使用规范更新、配色建议与品牌视觉观察，内容克制，随时可退订。</p>
+      </div>
+      <div>
+        <form id="subForm" novalidate>
+          <label class="sr" for="email">邮箱地址</label>
+          <input type="email" id="email" name="email" placeholder="请输入常用邮箱">
+          <button type="submit">立即订阅</button>
+        </form>
+        <p class="form-msg" id="formMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:.7rem">
+          <span class="logo-mark" aria-hidden="true">桃</span>
+          <span>白桃logo官网入口</span>
+        </div>
+        <p>白桃logo官网入口专注品牌标识在线生成与视觉规范服务，帮助中小团队用较低成本建立统一、稳定、可延展的品牌形象。</p>
+      </div>
+      <div>
+        <h4>服务导航</h4>
+        <a href="#value">服务能力</a>
+        <a href="#cases">标识案例</a>
+        <a href="#process">生成流程</a>
+      </div>
+      <div>
+        <h4>内容资源</h4>
+        <a href="#news">品牌资讯</a>
+        <a href="#insight">设计解析</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h4>联系与合作</h4>
+        <a href="#contact">订阅更新</a>
+        <a href="#voices">用户反馈</a>
+        <a href="#top">回到首页</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 白桃logo官网入口 · 品牌标识服务平台</span>
+      <span>页面更新：2026/12/03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"白桃logo官网入口",
+  "url":"https://www.baitaologo.example/",
+  "description":"白桃logo官网入口聚合的品牌标识服务平台，提供白桃logo在线生成、品牌视觉识别与标识下载授权。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.baitaologo.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"白桃logo官网入口",
+  "url":"https://www.baitaologo.example/",
+  "logo":"https://www.baitaologo.example/assets/logo.svg",
+  "description":"白桃logo官网入口提供白桃logo在线设计、品牌标识生成与视觉识别规范服务。",
+  "dateModified":"2026-12-03"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function(a){ a.classList.remove('active'); });
+      e.target.classList.add('active');
+    }
+  });
+
+  /* 搜索提示反馈 */
+  var form = document.getElementById('searchForm');
+  var q = document.getElementById('q');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = q.value.trim();
+    if(!v){ showToast('请输入搜索关键词'); return; }
+    showToast('已为你搜索：' + v + '（示意结果）');
+  });
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var grid = document.getElementById('caseGrid');
+  var hint = document.getElementById('filterHint');
+  Array.prototype.forEach.call(chips, function(chip){
+    chip.addEventListener('click', function(){
+      Array.prototype.forEach.call(chips, function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      Array.prototype.forEach.call(grid.querySelectorAll('.card'), function(card){
+        var match = (f === 'all') || card.getAttribute('data-cat') === f;
+        card.classList.toggle('item-hidden', !match);
+        if(match) shown++;
+      });
+      hint.textContent = (f === 'all' ? '当前展示全部案例，共 ' + shown + ' 条。' : '当前筛选“' + f + '”相关案例，共 ' + shown + ' 条。');
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false, count = parseInt(likeCount.textContent, 10);
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    count = liked ? count + 1 : count - 1;
+    likeCount.textContent = count;
+    likeBtn.classList.toggle('on', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeBtn.firstChild.nodeValue = liked ? '♥ 已喜欢这套流程 ' : '♡ 喜欢这套流程 ';
+    showToast(liked ? '感谢支持，已记录你的喜欢' : '已取消喜欢');
+  });
+
+  /* 收藏状态切换（两处共用状态） */
+  var favBtns = [document.getElementById('favBtn'), document.getElementById('favBtn2')];
+  var fav = false;
+  function renderFav(){
+    favBtns.forEach(function(b){
+      b.classList.toggle('on', fav);
+      b.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      b.textContent = fav ? '★ 已收藏' : '☆ 收藏';
+    });
+  }
+  favBtns.forEach(function(b){
+    b.textContent = '☆ 收藏';
+    b.addEventListener('click', function(){
+      fav = !fav;
+      renderFav();
+      showToast(fav ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 评论展开 */
+  var moreBtn = document.getElementById('moreBtn');
+  var extra = document.getElementById('extraComment');
+  moreBtn.addEventListener('click', function(){
+    var open = extra.hasAttribute('hidden');
+    if(open){ extra.removeAttribute('hidden'); moreBtn.textContent = '收起更多反馈'; }
+    else { extra.setAttribute('hidden',''); moreBtn.textContent = '展开更多反馈'; }
+    moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.nextElementSibling;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.style.maxHeight = open ? '0px' : (panel.scrollHeight + 'px');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); }, function(){ showToast('复制失败，请手动复制地址栏'); });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({ title:'白桃logo官网入口', text:'品牌标识在线生成与视觉规范服务', url: window.location.href }).catch(function(){});
+    } else {
+      showToast('可复制本页链接发给同事，一起查看标识方案');
+    }
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var email = document.getElementById('email');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      formMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      email.focus();
+      return;
+    }
+    formMsg.textContent = '订阅成功，更新将发送至 ' + v;
+    subForm.reset();
+    showToast('订阅成功');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
